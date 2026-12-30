@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nara | A Little Piece of My World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #e8b9c8;
+  --pink-dark: #aa7185;
+  --pink-light: #fff2f5;
+  --white: #fffdfd;
+  --text: #57464c;
+  --muted: #a18c94;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--pink-light);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+}
+
+header {
+  background: rgba(255,253,253,.95);
+  padding: 20px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f2dfe5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-style: italic;
+  color: var(--pink-dark);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: var(--pink-dark);
+}
+
+section {
+  display: none;
+  padding: 65px 9%;
+  min-height: 75vh;
+}
+
+section.active {
+  display: block;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 65vh;
+}
+
+.hero-text {
+  max-width: 550px;
+}
+
+.eyebrow {
+  color: var(--pink-dark);
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 em {
+  color: var(--pink-dark);
+}
+
+.hero p {
+  margin: 22px 0;
+  line-height: 2;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+button {
+  border: none;
+  background: var(--pink-dark);
+  color: white;
+  padding: 13px 25px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #86566a;
+  transform: translateY(-2px);
+}
+
+.hero-card {
+  width: 290px;
+  height: 370px;
+  background: #f2d9e1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+  border: 9px solid white;
+  box-shadow: 0 10px 35px #d9b9c366;
+}
+
+.hero-card span {
+  font-size: 50px;
+  color: white;
+}
+
+.hero-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 400;
+  margin-top: 15px;
+}
+
+.hero-card p {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  color: var(--pink-dark);
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.profile-box {
+  background: white;
+  padding: 35px;
+  max-width: 750px;
+  line-height: 2.2;
+  border-left: 3px solid var(--pink);
+  font-size: 13px;
+}
+
+.profile-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.info {
+  background: white;
+  padding: 20px;
+}
+
+.info small {
+  color: var(--pink-dark);
+  letter-spacing: 2px;
+}
+
+.info p {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.diary-box {
+  background: white;
+  padding: 30px;
+  max-width: 750px;
+  box-shadow: 0 5px 25px #d9b9c322;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #f0dce3;
+  background: #fffafb;
+  font-family: inherit;
+  font-size: 12px;
+  margin-bottom: 15px;
+  outline: none;
+  color: var(--text);
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--pink);
+}
+
+.diary-list {
+  margin-top: 35px;
+  display: grid;
+  gap: 15px;
+}
+
+.entry {
+  background: white;
+  padding: 22px;
+  border-left: 3px solid var(--pink);
+  line-height: 1.8;
+}
+
+.entry h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.entry small {
+  color: var(--muted);
+}
+
+.entry p {
+  font-size: 12px;
+  margin: 12px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.delete {
+  background: #a97988;
+  padding: 7px 12px;
+  font-size: 10px;
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+
+.quote {
+  background: white;
+  padding: 35px;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.quote small {
+  margin-top: 15px;
+  color: var(--pink-dark);
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: white;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 15px 5%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 10px;
+  }
+
+  section {
+    padding: 45px 6%;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-card {
+    width: 100%;
+    height: 260px;
+  }
+
+  .profile-grid,
+  .collection {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Nara.</div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('profile')">About Me</a>
+    <a onclick="showPage('diary')">My Diary</a>
+    <a onclick="showPage('collections')">Collections</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">WELCOME TO MY LITTLE WORLD</div>
+      <h1>Hello,<br>I'm <em>Nara.</em></h1>
+      <p>
+        Sebuah ruang kecil untuk mengenal diriku,
+        menyimpan cerita, merangkai mimpi,
+        dan mengabadikan hal-hal sederhana
+        yang memiliki arti.
+      </p>
+      <button onclick="showPage('profile')">
+        DISCOVER MY WORLD →
+      </button>
+    </div>
+
+    <div class="hero-card">
+      <span>♡</span>
+      <h2>A little piece<br>of me.</h2>
+      <p>MY PERSONAL JOURNAL</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+  <div class="eyebrow">GET TO KNOW ME</div>
+  <h1 class="page-title">About Me.</h1>
+  <p class="subtitle">A little introduction about the girl behind this page.</p>
+
+  <div class="profile-box">
+    <h3>Dear, welcome to my world.</h3>
+    Namaku Nara. Aku adalah seseorang yang memiliki
+    banyak cerita, mimpi, dan hal-hal kecil yang ingin
+    aku abadikan dalam perjalanan hidupku.
+
+    Aku percaya bahwa setiap orang memiliki kisahnya
+    masing-masing, termasuk kisah yang tidak selalu
+    bisa diceritakan kepada semua orang.
+
+    Website ini menjadi ruang untuk mengenal diriku
+    lebih jauh dan menyimpan perjalanan kecilku.
+  </div>
+
+  <div class="profile-grid">
+    <div class="info">
+      <small>MY INTEREST</small>
+      <p>Menulis, membaca, sastra, dan dunia hukum.</p>
+    </div>
+    <div class="info">
+      <small>MY DREAM</small>
+      <p>Menjadi advokat dan dosen.</p>
+    </div>
+    <div class="info">
+      <small>MY HOBBY</small>
+      <p>Menulis cerita dan mengumpulkan kenangan.</p>
+    </div>
+    <div class="info">
+      <small>MY PERSONALITY</small>
+      <p>Terus belajar, bertumbuh, dan mengenal diri sendiri.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIARY -->
+<section id="diary">
+  <div class="eyebrow">A PRIVATE CORNER</div>
+  <h1 class="page-title">Dear Diary,</h1>
+  <p class="subtitle">
+    Some stories are meant to be written, not spoken.
+  </p>
+
+  <div class="diary-box">
+    <h3 style="font-family:'Playfair Display';margin-bottom:20px">
+      Write your story...
+    </h3>
+
+    <input type="date" id="date">
+    <input type="text" id="title" placeholder="Judul ceritamu...">
+    <textarea id="story" placeholder="Hari ini aku ingin bercerita tentang..."></textarea>
+
+    <button onclick="saveDiary()">SAVE MY STORY ♡</button>
+  </div>
+
+  <div class="diary-list" id="diaryList"></div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="eyebrow">THINGS I WANT TO KEEP</div>
+  <h1 class="page-title">My Collections.</h1>
+  <p class="subtitle">Little words that mean a lot.</p>
+
+  <div class="collection">
+    <div class="quote">
+      <p>"Tidak semua yang diam berarti tidak memiliki cerita."</p>
+      <small>— A NOTE TO MYSELF</small>
+    </div>
+
+    <div class="quote">
+      <p>"Aku juga berhak didengarkan, bukan hanya diminta untuk mengerti."</p>
+      <small>— DEAR NARA</small>
+    </div>
+
+    <div class="quote">
+      <p>"Pelan-pelan, aku sedang membangun masa depan yang aku impikan."</p>
+      <small>— MY LITTLE REMINDER</small>
+    </div>
+
+    <div class="quote">
+      <p>"Suatu hari nanti, semua perjuangan ini akan menjadi cerita."</p>
+      <small>— A LETTER TO MY FUTURE</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 NARA. A LITTLE PIECE OF MY WORLD.
+  <br><br>
+  Made with love and little memories ♡
+</footer>
+
+<script>
+// NAVIGATION
+function showPage(page) {
+  document.querySelectorAll('section').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// SET TODAY'S DATE
+document.getElementById('date').value =
+  new Date().toLocaleDateString('en-CA');
+
+// LOAD DIARY
+function loadDiary() {
+  const entries = JSON.parse(
+    localStorage.getItem('naraDiary') || '[]'
+  );
+
+  const list = document.getElementById('diaryList');
+  list.innerHTML = '';
+
+  if (entries.length === 0) {
+    list.innerHTML =
+      '<p style="color:#a18c94;font-size:12px">Belum ada cerita. Mulailah menulis kenangan pertamamu ♡</p>';
+    return;
+  }
+
+  entries.slice().reverse().forEach(entry => {
+    const card = document.createElement('div');
+    card.className = 'entry';
+
+    const heading = document.createElement('h3');
+    heading.textContent = entry.title;
+
+    const date = document.createElement('small');
+    date.textContent = entry.date;
+
+    const story = document.createElement('p');
+    story.textContent = entry.story;
+
+    const remove = document.createElement('button');
+    remove.className = 'delete';
+    remove.textContent = 'DELETE';
+    remove.onclick = () => deleteDiary(entry.id);
+
+    card.append(heading, date, story, remove);
+    list.appendChild(card);
+  });
+}
+
+// SAVE DIARY
+function saveDiary() {
+  const title = document.getElementById('title').value.trim();
+  const story = document.getElementById('story').value.trim();
+  const date = document.getElementById('date').value;
+
+  if (!title || !story || !date) {
+    alert('Lengkapi tanggal, judul, dan ceritamu dahulu ya!');
+    return;
+  }
+
+  const entries = JSON.parse(
+    localStorage.getItem('naraDiary') || '[]'
+  );
+
+  entries.push({
+    id: Date.now(),
+    title,
+    story,
+    date
+  });
+
+  localStorage.setItem('naraDiary', JSON.stringify(entries));
+
+  document.getElementById('title').value = '';
+  document.getElementById('story').value = '';
+
+  loadDiary();
+  alert('Cerita berhasil disimpan ♡');
+}
+
+// DELETE DIARY
+function deleteDiary(id) {
+  if (!confirm('Yakin ingin menghapus cerita ini?')) return;
+
+  const entries = JSON.parse(
+    localStorage.getItem('naraDiary') || '[]'
+  );
+
+  const updated = entries.filter(entry => entry.id !== id);
+
+  localStorage.setItem('naraDiary', JSON.stringify(updated));
+  loadDiary();
+}
+
+loadDiary();
+</script>
+
+</body>
+</html>
